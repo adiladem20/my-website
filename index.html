@@ -95,7 +95,7 @@ footer{background:var(--sun);color:#171d4a;padding:72px 0;text-align:center}
 </section>
 
 <footer><div class="w"><h2>You don’t need it all figured out.</h2><p>You just need a first step. Let’s find yours.</p><h3 style="margin-top:40px">Contact me</h3>
-<form id="contact" action="https://formspree.io/f/YOUR-FORM-ID" method="POST">
+<form id="contact" action="https://my-website-ml3y.onrender.com/send" method="POST">
 <label>Your name<input name="name" autocomplete="name" required></label>
 <label>Your email<input name="email" type="email" autocomplete="email" required></label>
 <label>Your message<textarea name="message" rows="5" required></textarea></label>
@@ -125,7 +125,7 @@ $("start").onclick=()=>{hits=0;time=15;$("start").hidden=true;$("spark-btn").hid
 timer=setInterval(()=>{time--;if(time>0){status();return}clearInterval(timer);best=Math.max(best,hits);try{localStorage.setItem("best",best)}catch(e){}
 $("spark-btn").hidden=true;$("start").hidden=false;$("start").textContent="Play again";
 $("score").textContent="You caught "+hits+". Your best: "+best+". Your dare: "+dares[Math.floor(Math.random()*dares.length)]},1000)};
-$("contact").addEventListener("submit",e=>{if(e.target.action.includes("YOUR-FORM-ID")){e.preventDefault();$("note").textContent="This form isn’t connected yet, so your message was not sent."}});
+$("contact").addEventListener("submit",()=>{$("note").textContent="Sending… this can take a minute."});
 const pic=document.getElementById("pic");
 function show(s){pic.src=s;pic.hidden=false}
 try{const s=localStorage.getItem("photo");if(s)show(s)}catch(e){}
