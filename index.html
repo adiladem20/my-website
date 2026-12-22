@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Adil Adem, Boston student helping students</title>
+<meta name="claude:search" content="A one-page personal website for Adil Adem, a student in Boston who helps other students. It has a photo spot, a personal story and a spark finder that suggests passion projects from your interests. Bright blue and marigold design.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6ff;--ink:#171d4a;--blue:#2f43c9;--on:#fff;--sun:#ffc53d;--card:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#11152f;--ink:#eef0ff;--card:#1c2247;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#11152f;--ink:#eef0ff;--card:#1c2247;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--ink);font:18px/1.6 Figtree,system-ui,sans-serif}
+.w{max-width:1000px;margin:auto;padding:0 22px}
+nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-top:20px;padding-bottom:20px}
+nav a{color:inherit;text-decoration:none;font-weight:600;margin-left:18px}
+nav a:first-child{margin:0}
+h1,h2,nav b{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.05}
+h1{font-size:clamp(2.6rem,7vw,4.7rem);letter-spacing:-.025em}
+h2{font-size:clamp(1.9rem,4.5vw,3rem);margin-bottom:18px}
+.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:center;padding-top:36px;padding-bottom:80px}
+.hero p{margin:22px 0 28px;max-width:32em}
+.btn,.chip{font:600 1rem Figtree,system-ui,sans-serif;border-radius:40px;cursor:pointer}
+.btn{display:inline-block;background:var(--sun);color:#171d4a;padding:14px 26px;border:0;text-decoration:none}
+.photo{position:relative;aspect-ratio:4/5;border-radius:200px 200px 18px 18px;background:var(--blue);color:#fff;display:grid;place-items:center;text-align:center;overflow:hidden;cursor:pointer;box-shadow:14px 14px 0 var(--sun)}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.photo:focus-within,a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset:4px}
+.band{background:var(--blue);color:var(--on);padding:72px 0}
+.band p{max-width:36em}
+.story{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+section.pad{padding-top:76px;padding-bottom:76px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0}
+.chip{background:var(--card);color:var(--ink);border:2px solid var(--ink);padding:10px 20px}
+.chip[aria-pressed=true]{background:var(--sun);color:#171d4a;border-color:var(--sun)}
+#idea{background:var(--card);border-left:8px solid var(--sun);padding:24px;min-height:150px;border-radius:0 16px 16px 0}
+#idea strong{display:block;font:700 1.5rem "Bricolage Grotesque",system-ui,sans-serif}
+.help{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.help div{border-top:4px solid var(--blue);padding-top:14px}
+footer{background:var(--sun);color:#171d4a;padding:72px 0;text-align:center}
+@media(max-width:720px){.hero,.story,.help{grid-template-columns:1fr}.photo{max-width:320px;width:calc(100% - 14px)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav class="w"><b>Adil Adem</b><span><a href="#story">My story</a><a href="#spark">Find your spark</a><a href="#help">How I help</a><a href="#game">Play</a></span></nav>
+
+<header class="w hero">
+<div>
+<h1>Teens will change the world. I help them start.</h1>
+<p>I’m Adil, a 22-year-old student in Boston. I help other students with their daily problems, especially finding the motivation to take the next step.</p>
+<a class="btn" href="#spark">Find your spark</a>
+</div>
+<label class="photo"><span>＋ Add your photo</span><img id="pic" alt="Adil Adem" hidden><input type="file" accept="image/*" id="file" aria-label="Add your photo"></label>
+</header>
+
+<section class="band" id="story">
+<div class="w story">
+<h2>One project can change how you see your future.</h2>
+<div>
+<p>One teen I helped couldn’t find the motivation to do anything that would help him get ready for college.</p>
+<p style="margin-top:16px">So instead of pushing harder, I helped him create a passion project: something that was his. It gave him a reason to get moving, and it motivated him.</p>
+</div>
+</div>
+</section>
+
+<section class="w pad" id="spark">
+<h2>Find your spark</h2>
+<p>Stuck? Pick something you like and get a project you can start this week.</p>
+<div class="chips" id="chips"></div>
+<div id="idea" aria-live="polite">Your project idea will show up here.</div>
+</section>
+
+<section class="w pad" id="help" style="padding-top:0">
+<h2>What we can work on</h2>
+<div class="help">
+<div><h3>Motivation</h3><p>When you know you should start but can’t, we find a reason that matters to you.</p></div>
+<div><h3>College prep</h3><p>Turn your interests into projects you’re proud to talk about.</p></div>
+<div><h3>Everyday problems</h3><p>Small things pile up. We talk them through and pick one thing to fix first.</p></div>
+</div>
+</section>
+
+<section class="w pad" id="game" style="padding-top:0">
+<h2>Catch the spark</h2>
+<p>Tap the spark as many times as you can in 15 seconds. Then take on the dare.</p>
+<p style="margin:16px 0" aria-live="polite" id="score">Press start when you’re ready.</p>
+<div id="arena" style="position:relative;height:300px;background:var(--blue);border-radius:18px;margin-bottom:18px"><button id="spark-btn" class="btn" aria-label="Catch the spark" hidden style="position:absolute;left:40%;top:40%;width:68px;height:68px;padding:0;border-radius:50%;font-size:32px">✨</button></div>
+<button class="btn" id="start">Start game</button>
+</section>
+
+<footer><div class="w"><h2>You don’t need it all figured out.</h2><p>You just need a first step. Let’s find yours.</p></div></footer>
+
+<script>
+const ideas={
+Sports:["Run a free skills clinic","Plan one Saturday session for younger kids. Today, write down three drills you could teach."],
+Music:["Make a three-song EP","Write or cover three tracks and share them. Today, record a 30-second idea on your phone."],
+Art:["Brighten a local space","Design artwork for a school wall or library. Today, sketch three rough ideas."],
+Tech:["Build a tool someone needs","Ask a friend or neighbor what annoys them, then make a simple app or site for it."],
+Gaming:["Design your own mini game","Start with one level. Today, draw it on paper and have a friend try it."],
+Helping:["Start a small drive","Collect books or supplies for a local group. Today, find out what one group actually needs."]};
+const chips=document.getElementById("chips"),idea=document.getElementById("idea");
+for(const k in ideas){const b=document.createElement("button");b.className="chip";b.textContent=k;b.setAttribute("aria-pressed","false");
+b.onclick=()=>{for(const c of chips.children)c.setAttribute("aria-pressed",c===b);idea.innerHTML="<strong>"+ideas[k][0]+"</strong>"+ideas[k][1]};chips.appendChild(b)}
+const $=id=>document.getElementById(id);
+const dares=["Text someone who’s cheering for you.","Spend 5 minutes on the thing you’ve been putting off.","Write down one goal for this week.","Compliment a classmate today."];
+let hits=0,time=0,best=0,timer;
+try{best=+localStorage.getItem("best")||0}catch(e){}
+function move(){const b=$("spark-btn"),a=$("arena");b.style.left=Math.random()*(a.clientWidth-68)+"px";b.style.top=Math.random()*(a.clientHeight-68)+"px"}
+function status(){$("score").textContent="Sparks: "+hits+". Seconds left: "+time+". Your best: "+best+"."}
+$("spark-btn").onclick=()=>{hits++;status();move()};
+$("start").onclick=()=>{hits=0;time=15;$("start").hidden=true;$("spark-btn").hidden=false;move();status();
+timer=setInterval(()=>{time--;if(time>0){status();return}clearInterval(timer);best=Math.max(best,hits);try{localStorage.setItem("best",best)}catch(e){}
+$("spark-btn").hidden=true;$("start").hidden=false;$("start").textContent="Play again";
+$("score").textContent="You caught "+hits+". Your best: "+best+". Your dare: "+dares[Math.floor(Math.random()*dares.length)]},1000)};
+const pic=document.getElementById("pic");
+function show(s){pic.src=s;pic.hidden=false}
+try{const s=localStorage.getItem("photo");if(s)show(s)}catch(e){}
+document.getElementById("file").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{show(r.result);try{localStorage.setItem("photo",r.result)}catch(e){}};r.readAsDataURL(f)};
+</script>
+</body>
+</html>
